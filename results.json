@@ -1,0 +1,11 @@
+{
+  "rows": 15696,
+  "missing": 571,
+  "outside": 2,
+  "paired": 185,
+  "first": 2000,
+  "last": 2023,
+  "first_median_pp": 3.6,
+  "last_median_pp": 0.0,
+  "narrower": 100
+}
