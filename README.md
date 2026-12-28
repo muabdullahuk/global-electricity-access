@@ -22,4 +22,4 @@ python study.py "/path/to/SDG 7.1.1.xlsx"
 
 ## Provenance and scope
 
-AI-assisted analytical extension of the SDG 7.1.1 Power BI exercise. Source field in the recovered workbook identifies the World Bank. Results describe that snapshot. The workbook and Power BI report are excluded.
+Analytical extension of the SDG 7.1.1 Power BI exercise. Source field in the recovered workbook identifies the World Bank. Results describe that snapshot. The workbook and Power BI report are excluded.
