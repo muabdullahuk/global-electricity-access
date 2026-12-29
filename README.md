@@ -1,5 +1,7 @@
 # Urban and rural electricity access
 
+![Electricity access across 185 matched areas](figure.svg)
+
 How did the urban minus rural access gap change among areas reporting both measures in 2000 and 2023?
 
 **185 areas** had valid values at both endpoints. The median signed gap fell from **3.6 percentage points to 0.0**. The signed gap decreased for 100 areas. A zero median can coexist with substantial disparities in individual areas.
@@ -9,6 +11,14 @@ How did the urban minus rural access gap change among areas reporting both measu
 The workbook contains 15,696 rows. 571 access values were missing and two exceeded 100%. Exclude invalid percentages rather than truncating them. Reject duplicate country, location and year combinations. Pivot the rural and urban series, then compare the same areas at both endpoints. Each area has equal weight. This is not a population estimate. The narrower field in [results](results.json) counts decreases in the signed difference, including cases where it crosses zero.
 
 Input sheet Cleaned_Data requires Country, Year, Location (URBAN or RURAL) and Access_pct.
+
+## Coverage through time
+
+Each year uses the endpoint cohort, retaining only areas with both measures in that year. Annual coverage ranges from 180 to 185 areas. A shift in the median can therefore reflect missing observations. The [annual series](diagnostics.json) includes each denominator. A negative gap means reported rural access is higher.
+
+The chart can be regenerated without private records. Install the optional plotting dependency with `python -m pip install matplotlib==3.10.8` and run `python figure.py` from the repository root.
+
+With the original input, replace `study.py` in the run command below with `diagnose.py` to reproduce [the supplementary results](diagnostics.json). The script checks the main metrics before printing the aggregates.
 
 ## Run locally
 
