@@ -7,10 +7,16 @@ import json
 def compare(data, diagnostics=None):
     if data.duplicated(['Country','Year','Location']).any():
         raise ValueError('Ambiguous country-year-location keys')
+    first, last = data.Year.min(), data.Year.max()
+    if data.empty or data.Year.isna().any() or first == last:
+        raise ValueError("Two distinct endpoint years required")
     valid = data.Access_pct.between(0,100)
     wide = data.loc[valid].pivot(index=['Country','Year'], columns='Location', values='Access_pct')
-    gap = (wide.URBAN - wide.RURAL).unstack('Year')
-    first, last = min(gap.columns), max(gap.columns)
+    if not {"URBAN", "RURAL"}.issubset(wide.columns):
+        raise ValueError("Missing endpoint observations")
+    gap = (wide.URBAN - wide.RURAL).unstack("Year")
+    if first not in gap.columns or last not in gap.columns:
+        raise ValueError("Missing endpoint observations")
     paired = gap[[first,last]].dropna()
     if first == last or paired.empty:
         raise ValueError('No matched endpoints')
