@@ -6,6 +6,20 @@ How did the urban minus rural access gap change among areas reporting both measu
 
 **185 areas** had valid values at both endpoints. The median signed gap fell from **3.6 percentage points to 0.0**. The signed gap decreased for 100 areas. A zero median can coexist with substantial disparities in individual areas.
 
+## Does a smaller signed gap mean closer access rates?
+
+A change from +2 to −5 percentage points reduces the signed difference but increases the distance between the two rates. Taking absolute values first gives a median distance of 3.9 percentage points in 2000 and 0.0 in 2023. On the same 185 matched areas, **110** moved closer to parity.
+
+After loading the source sheet as `df`, reproduce the comparison with pandas.
+
+```python
+valid = df.loc[df.Access_pct.between(0, 100)]
+rates = valid.pivot(index=["Country", "Year"], columns="Location", values="Access_pct")
+distance = (rates.URBAN - rates.RURAL).abs().unstack("Year")[[2000, 2023]].dropna()
+print(distance.median().round(1))
+print((distance[2023] < distance[2000]).sum())
+```
+
 ## Coverage and method
 
 The workbook contains 15,696 rows. 571 access values were missing and two exceeded 100%. Exclude invalid percentages rather than truncating them. Reject duplicate country, location and year combinations. Pivot the rural and urban series, then compare the same areas at both endpoints. Each area has equal weight. This is not a population estimate. The narrower field in [results](results.json) counts decreases in the signed difference, including cases where it crosses zero.
